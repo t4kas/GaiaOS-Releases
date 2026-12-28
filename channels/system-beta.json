@@ -2,22 +2,22 @@
   "schema_version": 1,
   "channel": "beta",
   "release": {
-    "version": "0.4.8-beta.15",
-    "tag": "v0.4.8-beta.15",
-    "published_at": "2026-11-11T17:29:49Z",
-    "source_commit": "257cbe2c2089627534e4d2ab378349455d47c92d",
+    "version": "0.4.8-beta.26",
+    "tag": "v0.4.8-beta.26",
+    "published_at": "2026-12-28T22:20:11Z",
+    "source_commit": "2ae63d67ba7150069bf351ecab639ef031d161dd",
     "minimum_updater_version": "2.0.0",
     "minimum_base_version": "0.4.0",
-    "release_notes": "GaiaOS 0.4.8-beta.15 \u2014 controller quick menu and emulator updates\n\nHold PS, Xbox or Home for 0.8 seconds (or Start + Select) to open the Gaia quick menu. Includes managed-game pause/resume and confirmed close, live output volume/mute, controller status and supported vibration tests, scoped Gaia game preferences and capability-gated power controls. Emulator editors have Video/Audio/Saves/Controllers navigation and updated controller prompts and transitions.\n\nEmulator window tracking now follows process-owned Wayland/XWayland and replacement windows. Includes native Dolphin GameCube/Wii profiles and the Debian Dolphin package. Software-rendered sessions use Dolphin's working XWayland path when available. Controller HID rules cover active-seat Sony, Microsoft and Nintendo devices. Existing external-drive support and Beta 14 service/session permission fixes are retained.\n\nFresh Debian 13 amd64 system root with the tracked package recipe, current overlay, kernel/firmware and matching launcher 0.4.8-beta.15. Source: 257cbe2c2089627534e4d2ab378349455d47c92d. Original RAUC and Ed25519 trust identities preserved; signing remains local.\n\nThis signed full-system bundle includes its matching launcher for provisioned compatible A/B installs. Choose Beta in Software Update, check and install the system update, then reboot. The separate launcher feed remains Beta 12. Live ISO/legacy launcher-only systems do not gain an A/B layout from this update. Old Beta 4 certificate-purpose verification still requires a corrected installation image/reinstall. No new installer ISO or disk migration is included.\n\nValidation: 159 Python tests including real RAUC/ext4 cases, 31 QML syntax checks, ShellCheck, seven native CTest suites on the builder and again inside the fresh root, focused quick-menu/emulator UI replays, actual non-root image rendering, installed-recipe checks, udev rule validation and read-only ext4 checks passed. The quick-menu keyboard replay now isolates its starting selection from pointer hover. The broader X11 replay still hits the previously recorded headless held-navigation timing failure; it is not recorded as fully passed and no timing assertion was weakened. Publication verifies the inner RAUC identity/checksum, both Ed25519 signatures and all four public assets before advancing the system Beta feed. VM/hardware boot/update/rollback, physical controllers, actual game performance, audio and removable-drive acceptance remain pending Chris. Automated process/audio fixtures establish application behavior, not physical-device or commercial-game acceptance. The old test VM and physical disks were not used.\n",
+    "release_notes": "GaiaOS 0.4.8-beta.26 \u2014 Wi-Fi and Bluetooth system update\n\nIncludes the matching launcher with working Settings \u2192 Internet and Settings \u2192 Bluetooth, plus the system parts they need: drivers for common Atheros, Broadcom, MediaTek, Marvell and other Wi-Fi/Bluetooth adapters, regional channel rules, Bluetooth headphones and speakers, and detection of connections without internet.\n\nSaved networks and Bluetooth pairings are now kept on the data partition, so later system updates keep them. Networks saved on an older system version must be entered once more after this update.\n\nTo detect whether the internet works, the system regularly requests a small page from a Debian server.\n\nFor installs that already use A/B system updates. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nThe image was started in a virtual machine with a simulated Wi-Fi radio. Real Wi-Fi, controllers, headphones, update and rollback acceptance are pending Chris.\n",
     "assets": [
       {
         "component": "system",
         "platform": "linux-debian-13",
         "architecture": "x86_64",
-        "file_name": "gaia-system-0.4.8-beta.15-x86_64.raucb",
-        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.15/gaia-system-0.4.8-beta.15-x86_64.raucb",
-        "size_bytes": 1240552685,
-        "sha256": "59dc4e514242a364dbd71a53ebb0b5fa87ac6fbe7fe24a56639ae98e8ff336c8"
+        "file_name": "gaia-system-0.4.8-beta.26-x86_64.raucb",
+        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.26/gaia-system-0.4.8-beta.26-x86_64.raucb",
+        "size_bytes": 1702102254,
+        "sha256": "0757b9c483c1c9d4d42234297bb596a7e5fabc3c7dbdbf7937d975827bc1ceab"
       }
     ]
   }

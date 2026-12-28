@@ -15,11 +15,11 @@ Feed endpoints used by the Gaia updater:
 - `https://raw.githubusercontent.com/t4kas/GaiaOS-Releases/main/channels/stable.json`
 - `https://raw.githubusercontent.com/t4kas/GaiaOS-Releases/main/channels/beta.json`
 
-Beta now points to signed [0.4.8-beta.24](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.24), including the reproduced quick-menu blackout fix, volume controls and Settings/Files polish.
+Beta now points to signed [0.4.8-beta.25](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.25), with working Wi-Fi and Bluetooth settings.
 Older-updater installation, public downloads and signatures verified; see
-[publication details](docs/RELEASE-0.4.8-beta.24.md). Device acceptance pending Chris.
+[publication details](docs/RELEASE-0.4.8-beta.25.md). Device acceptance pending Chris.
 
-System Beta now points to signed [0.4.8-beta.15](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.15), delivering the controller quick menu, current emulator settings/window recovery, Dolphin and controller HID rules in a fresh Debian system with matching launcher. See [verification and compatibility](docs/RELEASE-0.4.8-beta.15.md). VM/device acceptance remains pending Chris; Stable is unchanged.
+System Beta now points to signed [0.4.8-beta.26](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.26), adding Wi-Fi/Bluetooth drivers, Bluetooth sound and saved networks and pairings that survive system updates, with matching launcher. See [verification and compatibility](docs/RELEASE-0.4.8-beta.26.md). VM/device acceptance remains pending Chris; Stable is unchanged.
 
 GitHub Releases is the distribution host for all update artifacts. Bounded, optional source-repository
 Actions jobs may build/test unsigned artifacts. Maintainers sign/publish locally,

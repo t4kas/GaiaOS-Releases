@@ -1,5 +1,73 @@
 # Release distribution status
 
+## System Beta 0.4.8-beta.26 — RELEASE-101 (28 December 2026)
+
+Signed full-system bundle with matching launcher from source
+`2ae63d67ba7150069bf351ecab639ef031d161dd`. Fresh Debian 13 amd64 root from the tracked
+package recipe, overlay and image hook. Adds Wi-Fi/Bluetooth firmware, regional channel
+rules, Bluetooth audio, internet detection and saved networks/pairings on the data partition.
+
+Key packages: NetworkManager 1.52.1-1, BlueZ 5.82-1.1, wpasupplicant 2:2.10-24+deb13u2,
+PipeWire 1.4.2-1, Qt 6.8.2, RAUC 1.13-3+deb13u1, Dolphin 2503+dfsg-1+deb13u1.
+Rootfs SHA-256 `ebdd9ae21c596bb0c271670927eb67b8e05e2d80765c4025f8e131232186e4e6`.
+
+The release gate rejected the first image: `/etc/polkit-1/rules.d` was not readable by
+polkitd, which would have blocked later in-Gaia system updates. The hook was fixed and the
+image rebuilt before signing.
+
+Checks: nine CTest suites inside the root, all recipe packages present, service path
+permissions, no private keys, clean read-only ext4 check. A throwaway QEMU start of the
+image reached the launcher with no failed units; a simulated Wi-Fi radio was seen, radio
+off/on, rescan and adding a network were allowed, and connectivity storage was mounted from
+/data. This is not real hardware and no A/B install or rollback was run.
+
+One-time upload run 52396905313 rebuilt the exact locally signed bytes from hash-pinned
+public system Beta 15 plus the changed blocks, verified both Ed25519 signatures and the RAUC
+identity, published and verified the public downloads (a first run, 52394563445, stalled during
+upload and was cancelled with an empty private draft). A separate anonymous download matched
+all four assets and both signatures before the feeds moved. Private keys stayed local. The
+temporary workflows and transfer files were removed with this feed advancement.
+
+For provisioned A/B installs. Networks saved on an older system must be entered once more.
+Old Beta 4 installs still need corrected media/reinstall. No ISO, Stable change, old Debian
+VM or physical disk. Real Wi-Fi, Bluetooth, update/reboot/rollback acceptance remain
+pending Chris.
+
+Release: https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.26
+
+| Asset | Bytes | SHA-256 |
+| --- | --- | --- |
+| gaia-system-0.4.8-beta.26-x86_64.raucb | 1702102254 | `0757b9c483c1c9d4d42234297bb596a7e5fabc3c7dbdbf7937d975827bc1ceab` |
+| gaia-system-0.4.8-beta.26-x86_64.raucb.sig | 64 | `5f13b7cb13e609f42e2d9617e023fcfae825f49f00101644466886d015514bc0` |
+| SHA256SUMS | 214 | `c729d8eb773767694ef523e61afd2912810f4727405149075753f0cd6e672b2f` |
+| SHA256SUMS.sig | 64 | `84ade53e5df72adc305cdbb98e6555c41f8182229cc184fe462c5e14761ffa20` |
+
+## Launcher Beta 0.4.8-beta.25 — RELEASE-101 (28 December 2026)
+
+Signed launcher from source `f2ec34856846c3e284d3b2a65eec6e84decc2c50`, built fresh in a
+Debian 13 amd64 chroot. Ships CONNECT-100: working Settings → Internet and Settings →
+Bluetooth over NetworkManager and BlueZ. Published together with system Beta 26, as Chris
+decided, because more adapter drivers, Bluetooth sound, internet detection and keeping
+networks/pairings across system updates are operating system changes.
+
+Checks: 168 Python tests, 40 QML syntax checks and nine CTest suites in the release build;
+connectivity tests and screens against simulated NetworkManager/BlueZ. The signed package
+was installed over Beta 24 with the unchanged system Beta 15 updater.
+
+One-time upload run 52389795851 verified the locally signed bytes, published them and
+verified the public downloads; a separate anonymous download matched all four assets and
+both signatures. Real Wi-Fi, controllers, headphones and device acceptance remain pending
+Chris. Stable is unchanged.
+
+Release: https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.25
+
+| Asset | Bytes | SHA-256 |
+| --- | --- | --- |
+| gaia-launcher-0.4.8-beta.25-x86_64.tar.zst | 14007558 | `7a03218b21630500454510ac2e73e79cb5f9f061cc686d0d73d397b774331f29` |
+| gaia-launcher-0.4.8-beta.25-x86_64.tar.zst.sig | 64 | `a22b5b8f29a972b6aa897f856220672b22dfcefe618215c222aa542723dc6277` |
+| SHA256SUMS | 222 | `330f267c18282d0cdeace521a92042224ef7817a9147f71289bafe5729194c13` |
+| SHA256SUMS.sig | 64 | `973a51b84159fa868791ee84e8141b9a65fe14685d1f89100be9f1e763d31605` |
+
 ## Launcher Beta 0.4.8-beta.24 — RELEASE-099 (13 November 2026)
 
 Fresh Debian 13 amd64 launcher from latest main source `ee461e0165c1db61765e45f3a2178c82505f99bc`
