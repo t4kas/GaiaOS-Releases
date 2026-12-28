@@ -29,11 +29,22 @@ try:req(API+'/git/ref/tags/'+TAG)
 except urllib.error.HTTPError as error:
     if error.code!=404:raise
 else:raise SystemExit('Tag already exists')
-assert all(r['tag_name']!=TAG for r in req(API+'/releases?per_page=100')),'Release already exists'
-release=req(API+'/releases',dict(tag_name=TAG,name='GaiaOS system '+VERSION,body=(D/'release-notes.md').read_text(),draft=True,prerelease=True),'POST')
+# Reuse only the empty draft this task created when its first upload stalled.
+releases=[r for r in req(API+'/releases?per_page=100') if r['tag_name']==TAG]
+assert [(r['id'],r['draft']) for r in releases]==[(501535277,True)],'Unexpected release state'
+release=releases[0]
 for name,path in FILES.items():
-    with path.open('rb') as f:asset=req('https://uploads.github.com/repos/'+REPO+'/releases/'+str(release['id'])+'/assets?name='+name,f,'POST',path.stat().st_size)
-    assert asset['size']==path.stat().st_size and asset.get('digest') in (None,'sha256:'+EXPECTED[name]),name
+    for attempt in range(3):
+        try:
+            done=subprocess.run(['gh','release','upload',TAG,str(path),'--clobber','--repo',REPO],timeout=420,env={**os.environ,'GH_TOKEN':os.environ['GITHUB_TOKEN']})
+            if done.returncode==0:break
+        except subprocess.TimeoutExpired:print('stalled, retrying',name,flush=True)
+    else:raise SystemExit('Upload failed: '+name)
+    print('uploaded',name,flush=True)
+assets={x['name']:x for x in req(API+'/releases/'+str(release['id'])+'/assets?per_page=100')}
+assert set(assets)==set(FILES),'Unexpected assets'
+for name,path in FILES.items():
+    assert assets[name]['state']=='uploaded' and assets[name]['size']==path.stat().st_size and assets[name]['digest']=='sha256:'+EXPECTED[name],name
 req(API+'/releases/'+str(release['id']),{'draft':False},'PATCH')
 for name in FILES:
     for attempt in range(20):

@@ -11,9 +11,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   upload:
-    if: github.repository == 't4kas/GaiaOS-Releases' && contains(github.event.head_commit.message, '[upload-system-beta26]')
+    if: github.repository == 't4kas/GaiaOS-Releases' && contains(github.event.head_commit.message, '[retry-system-beta26]')
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
