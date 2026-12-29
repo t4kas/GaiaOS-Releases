@@ -2,22 +2,22 @@
   "schema_version": 1,
   "channel": "beta",
   "release": {
-    "version": "0.4.8-beta.26",
-    "tag": "v0.4.8-beta.26",
-    "published_at": "2026-12-28T22:20:11Z",
-    "source_commit": "2ae63d67ba7150069bf351ecab639ef031d161dd",
+    "version": "0.4.8-beta.27",
+    "tag": "v0.4.8-beta.27",
+    "published_at": "2026-12-29T16:41:12Z",
+    "source_commit": "2f2884c58ba054dfa1cc5511ff427b001ab2cd4d",
     "minimum_updater_version": "2.0.0",
     "minimum_base_version": "0.4.0",
-    "release_notes": "GaiaOS 0.4.8-beta.26 \u2014 Wi-Fi and Bluetooth system update\n\nIncludes the matching launcher with working Settings \u2192 Internet and Settings \u2192 Bluetooth, plus the system parts they need: drivers for common Atheros, Broadcom, MediaTek, Marvell and other Wi-Fi/Bluetooth adapters, regional channel rules, Bluetooth headphones and speakers, and detection of connections without internet.\n\nSaved networks and Bluetooth pairings are now kept on the data partition, so later system updates keep them. Networks saved on an older system version must be entered once more after this update.\n\nTo detect whether the internet works, the system regularly requests a small page from a Debian server.\n\nFor installs that already use A/B system updates. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nThe image was started in a virtual machine with a simulated Wi-Fi radio. Real Wi-Fi, controllers, headphones, update and rollback acceptance are pending Chris.\n",
+    "release_notes": "GaiaOS 0.4.8-beta.27 \u2014 Gaia boot screen\n\nStarting GaiaOS now shows the Gaia icon on black, then a loading bar with a glowing white light that fills from left to right, drains and repeats until Home is ready. Linux messages no longer appear during startup, and shutting down or restarting shows the icon instead of text.\n\nHome now opens at full size straight away. Messages from the graphics session moved to the system log.\n\nFor installs that already use A/B system updates. The console restarts to finish; that first restart still shows the old screens because the previous version is shutting down. System updates do not replace the small startup partition, so an older (non-UEFI) PC may still flash a one-line greeting before the logo until GaiaOS is reinstalled from newer media. Old Beta 4 installs still need reinstalling from corrected media.\n\nIncludes everything in system Beta 26. Startup, restart and shutdown were recorded in a virtual machine. Real screens, update and rollback acceptance are pending Chris.\n",
     "assets": [
       {
         "component": "system",
         "platform": "linux-debian-13",
         "architecture": "x86_64",
-        "file_name": "gaia-system-0.4.8-beta.26-x86_64.raucb",
-        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.26/gaia-system-0.4.8-beta.26-x86_64.raucb",
-        "size_bytes": 1702102254,
-        "sha256": "0757b9c483c1c9d4d42234297bb596a7e5fabc3c7dbdbf7937d975827bc1ceab"
+        "file_name": "gaia-system-0.4.8-beta.27-x86_64.raucb",
+        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.27/gaia-system-0.4.8-beta.27-x86_64.raucb",
+        "size_bytes": 1703314670,
+        "sha256": "1918946d54268a9de42868c342daf53888b66e25ab76cd7e323235cccfacbd32"
       }
     ]
   }
