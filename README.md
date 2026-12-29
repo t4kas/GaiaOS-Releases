@@ -19,7 +19,7 @@ Beta now points to signed [0.4.8-beta.25](https://github.com/t4kas/GaiaOS-Releas
 Older-updater installation, public downloads and signatures verified; see
 [publication details](docs/RELEASE-0.4.8-beta.25.md). Device acceptance pending Chris.
 
-System Beta now points to signed [0.4.8-beta.27](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.27), adding the Gaia boot screen, with matching launcher. See [verification and compatibility](docs/RELEASE-0.4.8-beta.27.md). VM/device acceptance remains pending Chris; Stable is unchanged.
+System Beta now points to signed [0.4.8-beta.28](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.28), adding support for "driver free" USB Wi-Fi/Bluetooth adapters, with matching launcher. See [verification and compatibility](docs/RELEASE-0.4.8-beta.28.md). VM/device acceptance remains pending Chris; Stable is unchanged.
 
 GitHub Releases is the distribution host for all update artifacts. Bounded, optional source-repository
 Actions jobs may build/test unsigned artifacts. Maintainers sign/publish locally,

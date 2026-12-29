@@ -2,22 +2,22 @@
   "schema_version": 1,
   "channel": "beta",
   "release": {
-    "version": "0.4.8-beta.27",
-    "tag": "v0.4.8-beta.27",
-    "published_at": "2026-12-29T16:41:12Z",
-    "source_commit": "2f2884c58ba054dfa1cc5511ff427b001ab2cd4d",
+    "version": "0.4.8-beta.28",
+    "tag": "v0.4.8-beta.28",
+    "published_at": "2026-12-29T21:13:22Z",
+    "source_commit": "ad5957eae9e4b4c986abd40abd360d14f8c9d06c",
     "minimum_updater_version": "2.0.0",
     "minimum_base_version": "0.4.0",
-    "release_notes": "GaiaOS 0.4.8-beta.27 \u2014 Gaia boot screen\n\nStarting GaiaOS now shows the Gaia icon on black, then a loading bar with a glowing white light that fills from left to right, drains and repeats until Home is ready. Linux messages no longer appear during startup, and shutting down or restarting shows the icon instead of text.\n\nHome now opens at full size straight away. Messages from the graphics session moved to the system log.\n\nFor installs that already use A/B system updates. The console restarts to finish; that first restart still shows the old screens because the previous version is shutting down. System updates do not replace the small startup partition, so an older (non-UEFI) PC may still flash a one-line greeting before the logo until GaiaOS is reinstalled from newer media. Old Beta 4 installs still need reinstalling from corrected media.\n\nIncludes everything in system Beta 26. Startup, restart and shutdown were recorded in a virtual machine. Real screens, update and rollback acceptance are pending Chris.\n",
+    "release_notes": "GaiaOS 0.4.8-beta.28 \u2014 \"Driver Free\" USB Wi-Fi and Bluetooth adapters\n\nMany small USB Wi-Fi/Bluetooth adapters first appear as a CD drive holding a Windows driver, so GaiaOS never saw their Wi-Fi or Bluetooth. This update switches them to Wi-Fi and Bluetooth when they are plugged in or when GaiaOS starts.\n\nEverything else is the same as system Beta 0.4.8-beta.27, including the boot screen. Contains the matching launcher.\n\nIf your only network connection is such an adapter, connect a network cable once to download this update.\n\nAdapters whose chip has no driver in the Debian 13 kernel still do not work, for example AIC8800 and Realtek Wi-Fi 6 USB sticks.\n\nFor installs that already use A/B system updates. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nTested in a virtual machine with a simulated adapter. The real adapter, update and rollback acceptance are pending Chris.\n",
     "assets": [
       {
         "component": "system",
         "platform": "linux-debian-13",
         "architecture": "x86_64",
-        "file_name": "gaia-system-0.4.8-beta.27-x86_64.raucb",
-        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.27/gaia-system-0.4.8-beta.27-x86_64.raucb",
-        "size_bytes": 1703314670,
-        "sha256": "1918946d54268a9de42868c342daf53888b66e25ab76cd7e323235cccfacbd32"
+        "file_name": "gaia-system-0.4.8-beta.28-x86_64.raucb",
+        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.28/gaia-system-0.4.8-beta.28-x86_64.raucb",
+        "size_bytes": 1709638893,
+        "sha256": "db1cccec976c8fabd62ab69b1a95ad23d0564cc0d04554058375aa857cd471c6"
       }
     ]
   }
