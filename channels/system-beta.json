@@ -2,22 +2,22 @@
   "schema_version": 1,
   "channel": "beta",
   "release": {
-    "version": "0.4.8-beta.29",
-    "tag": "v0.4.8-beta.29",
-    "published_at": "2026-12-30T00:44:19Z",
-    "source_commit": "5fe055a05c4036a72ab28188bac640a605cee9f2",
+    "version": "0.4.8-beta.30",
+    "tag": "v0.4.8-beta.30",
+    "published_at": "2026-12-30T08:20:42Z",
+    "source_commit": "f7791e75f7fdf34078a75c150aef3dd29027921d",
     "minimum_updater_version": "2.0.0",
     "minimum_base_version": "0.4.0",
-    "release_notes": "GaiaOS 0.4.8-beta.29 \u2014 Sharper screen, sound over HDMI/DisplayPort\n\n- Text and icons are drawn at your screen's own resolution, so they no longer look choppy.\n- Sound can be switched to a TV or monitor over HDMI or DisplayPort: Settings > Audio > Sound output, or Sound Output in the quick menu.\n- New speaker, headphones, TV, controller and no-Wi-Fi icons, and tidier quick menu labels with a tick on the output in use.\n- Home's Media button is now Apps. The web browser is not part of this update, so the Apps page is empty.\n\nContains the matching launcher. For installs that already use A/B system updates. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nTested in a virtual machine. A real HDMI/DisplayPort screen, sharpness on a real screen, update and rollback acceptance are pending Chris.\n",
+    "release_notes": "GaiaOS 0.4.8-beta.30 \u2014 Web Browser and new cursors\n\n- Web Browser is now included: open it from Apps. It has tabs, bookmarks, history and downloads, and works with a controller, keyboard or mouse.\n- New Gaia arrow and hand cursors with the moving colour border.\n- Netflix and similar streaming services do not play in the browser.\n\nContains the matching launcher. For installs that already use A/B system updates. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nTested in a virtual machine. A real graphics card, controller, sound and video playback in the browser, update and rollback acceptance are pending Chris.\n",
     "assets": [
       {
         "component": "system",
         "platform": "linux-debian-13",
         "architecture": "x86_64",
-        "file_name": "gaia-system-0.4.8-beta.29-x86_64.raucb",
-        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.29/gaia-system-0.4.8-beta.29-x86_64.raucb",
-        "size_bytes": 1762710766,
-        "sha256": "1dff5bc0931b2384d3ee6aaa9d649514fc30d5bb4752b3c05e293f7706617b80"
+        "file_name": "gaia-system-0.4.8-beta.30-x86_64.raucb",
+        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.30/gaia-system-0.4.8-beta.30-x86_64.raucb",
+        "size_bytes": 1933522158,
+        "sha256": "bd0df03127926b6a4a2176271e8187680d8d9dd5ebe4f9cdb99cb7ac55c0ec0e"
       }
     ]
   }
