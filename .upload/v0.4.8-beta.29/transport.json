@@ -1,0 +1,46 @@
+{
+ "base": {
+  "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.28/gaia-system-0.4.8-beta.28-x86_64.raucb",
+  "sha256": "db1cccec976c8fabd62ab69b1a95ad23d0564cc0d04554058375aa857cd471c6"
+ },
+ "size": 8589934592,
+ "rootfs_sha256": "dacd7f57a5b0504a7f20592f01d704043178401dfc70b6ca5809a4f65a7641d1",
+ "manifest": "[update]\ncompatible=gaia-debian13-amd64-ab-v1\nversion=0.4.8-beta.29\nbuild=5fe055a05c4036a72ab28188bac640a605cee9f2\n\n[bundle]\nformat=verity\n\n[image.rootfs]\nsha256=dacd7f57a5b0504a7f20592f01d704043178401dfc70b6ca5809a4f65a7641d1\nsize=8589934592\nfilename=rootfs.ext4\n",
+ "times": {
+  ".": 1798590002,
+  "manifest.raucm": 1798590002,
+  "rootfs.ext4": 1798589971
+ },
+ "mkfs_time": 1798590091,
+ "squashfs_bytes": 1748930459,
+ "source": "5fe055a05c4036a72ab28188bac640a605cee9f2",
+ "bundle": {
+  "name": "gaia-system-0.4.8-beta.29-x86_64.raucb",
+  "size": 1762710766,
+  "sha256": "1dff5bc0931b2384d3ee6aaa9d649514fc30d5bb4752b3c05e293f7706617b80"
+ },
+ "blocks.xz": {
+  "sha256": "5dd0d3fc10f6ddb56cdb74f4b874fba4c5458416ae4d0ec4a4112c8b582d82e3",
+  "parts": [
+   "blocks.xz.00"
+  ]
+ },
+ "map.zst": {
+  "sha256": "c6323593d9982d304410565a0f1a1b559dd2401f2bbc68859b32765697059bbd",
+  "parts": [
+   "map.zst.00"
+  ]
+ },
+ "tail": {
+  "sha256": "b4b1c4747cac72acdb3d6e2131f8d7977eaf8ad8c266c95591afc6a6fb726928",
+  "parts": [
+   "tail.00"
+  ]
+ },
+ "expected": {
+  "gaia-system-0.4.8-beta.29-x86_64.raucb": "1dff5bc0931b2384d3ee6aaa9d649514fc30d5bb4752b3c05e293f7706617b80",
+  "gaia-system-0.4.8-beta.29-x86_64.raucb.sig": "6c584a676014c9af965502ec91950a3a3d60d7a2cd5bb0ce0a67b76535914278",
+  "SHA256SUMS": "8272106e2b7a8b56bffd47b010085a0f6c6119c09b1a29c5e2b64172a0afcee0",
+  "SHA256SUMS.sig": "fc042bf27335b3b2a5e932c4eee6bfd8a207a1dd73d39e21968548e8f258c5aa"
+ }
+}
