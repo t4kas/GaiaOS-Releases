@@ -8,7 +8,8 @@ account to read these public channel feeds or download public release assets.
 | --- | --- | --- |
 | Stable | [channels/stable.json](channels/stable.json) | Released only on Chris's explicit instruction |
 | Beta | [channels/beta.json](channels/beta.json) | Default channel for tested new development builds |
-| System Beta | [channels/system-beta.json](channels/system-beta.json) | Signed full-system updates for compatible A/B installs |
+| System Beta | [channels/system-beta-v2.json](channels/system-beta-v2.json) | Signed full-system updates for compatible A/B installs |
+| System Beta, updaters before 2.2 | [channels/system-beta.json](channels/system-beta.json) | Last single-file system update ([why](docs/CHANNELS.md)) |
 
 Feed endpoints used by the Gaia updater:
 

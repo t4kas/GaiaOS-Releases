@@ -66,6 +66,21 @@ class ChannelTests(unittest.TestCase):
             invalid=copy.deepcopy(data);invalid['release']['assets'][0]['file_name']='launcher.tar.zst'
             with self.assertRaises(ValueError):validator.validate(invalid,channel,'system')
 
+    def test_pieces_only_in_the_v2_feed_and_never_behind_the_old_one(self):
+        def pieces():
+            data=fixture();data['release']['minimum_updater_version']='2.2.0'
+            asset=data['release']['assets'][0];asset.update(component='system',file_name='gaia-system-test.raucb',size_bytes=3*2**30)
+            asset['url']=asset['url'].rsplit('/',1)[0]+'/'+asset['file_name']
+            asset['parts']=[dict(file_name=asset['file_name']+n,url=asset['url']+n,size_bytes=3*2**29,sha256='c'*64) for n in ('.part01','.part02')]
+            return data,asset
+        data,_=pieces();validator.validate(data,'beta','system',pieces=True)
+        with self.assertRaises(ValueError):validator.validate(data,'beta','system')
+        for change in (lambda d,a:a['parts'].pop(),lambda d,a:a['parts'].reverse(),lambda d,a:a.update(size_bytes=1),lambda d,a:a.pop('parts'),
+                       lambda d,a:a['parts'][0].update(size_bytes=2**31),lambda d,a:d['release'].update(minimum_updater_version='2.0.0')):
+            data,asset=pieces();change(data,asset)
+            with self.assertRaises(ValueError):validator.validate(data,'beta','system',pieces=True)
+        self.assertLess(validator.numbers('1.2.3-beta.9'),validator.numbers('1.2.3-beta.10'))
+
     def test_command_checks_present_system_feeds_as_well_as_launcher_feeds(self):
         with tempfile.TemporaryDirectory() as temporary:
             channels=Path(temporary)/'channels';channels.mkdir()
@@ -75,10 +90,15 @@ class ChannelTests(unittest.TestCase):
             asset=system['release']['assets'][0];asset.update(component='system',file_name='gaia-system-test.raucb')
             asset['url']=asset['url'].rsplit('/',1)[0]+'/'+asset['file_name']
             path=channels/'system-beta.json';path.write_text(json.dumps(system))
+            (channels/'system-beta-v2.json').write_text(json.dumps(system))
             command=[sys.executable,str(ROOT/'tools/validate_channels.py'),'--root',temporary]
             valid=subprocess.run(command,capture_output=True,text=True)
             self.assertEqual(valid.returncode,0,valid.stderr)
             self.assertIn('system-beta: valid',valid.stdout)
+            newer=json.loads(json.dumps(system));newer['release']['version']='1.2.3-beta.2'
+            path.write_text(json.dumps(newer).replace('v1.2.3-beta.1','v1.2.3-beta.2'))
+            behind=subprocess.run(command,capture_output=True,text=True)
+            self.assertNotEqual(behind.returncode,0);self.assertIn('is behind',behind.stderr)
             asset['component']='launcher';path.write_text(json.dumps(system))
             invalid=subprocess.run(command,capture_output=True,text=True)
             self.assertNotEqual(invalid.returncode,0)

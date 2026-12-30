@@ -22,6 +22,17 @@ an authenticity signature. Trusted signing/verification will be finalized with t
 installer before any package is accepted for installation. Schema additions must be
 versioned if they change the validation contract.
 
+## System feeds and pieces
+
+`channels/system-<channel>-v2.json` is read by updater 2.2 and later. Its asset may add `parts`,
+an ordered list of `{file_name, url, size_bytes, sha256}` named `<bundle>.part01`, `.part02`, ...
+The asset then describes the joined bundle, whose URL is not a file, and
+`minimum_updater_version` is at least 2.2.0. The signed `SHA256SUMS` lists the bundle and its pieces.
+
+`channels/system-<channel>.json` is for older updaters: single files only. When a release has
+pieces it stays at the last single-file release, the step that older consoles need first.
+It must never be ahead of the v2 feed; `tools/validate_channels.py` checks this.
+
 No channel, manifest version or tag example guarantees that a package is compatible.
 The updater must enforce supported platform/architecture, base/updater floors, version
 ordering, integrity/authenticity, disk-space checks and installation recovery.

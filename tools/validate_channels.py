@@ -16,7 +16,14 @@ def require(condition, message):
 def keys(obj, expected):
     require(isinstance(obj, dict) and set(obj) == set(expected), 'Unexpected or missing fields')
 
-def validate(data, expected_channel, expected_component="launcher"):
+FILE_LIMIT = 2 * 1024**3 - 1
+
+def numbers(version):
+    match = re.fullmatch(rf'({VERSION})(?:-beta\.([0-9]+))?', version)
+    return (*map(int, match[1].split('.')), int(match[2] or 0))
+
+def validate(data, expected_channel, expected_component="launcher", pieces=False):
+    """pieces: the -v2 system feed, read by updaters that can join a package from parts."""
     require(expected_component in ('launcher', 'system'), 'Unsupported component')
     keys(data, ['schema_version', 'channel', 'release'])
     require(type(data['schema_version']) is int and data['schema_version'] == 1, 'Unsupported schema version')
@@ -40,7 +47,8 @@ def validate(data, expected_channel, expected_component="launcher"):
     require(isinstance(release['assets'], list) and release['assets'], 'Missing assets')
     targets, names = set(), set()
     for asset in release['assets']:
-        keys(asset, ['component', 'platform', 'architecture', 'file_name', 'url', 'size_bytes', 'sha256'])
+        split = pieces and isinstance(asset, dict) and 'parts' in asset
+        keys(asset, ['component', 'platform', 'architecture', 'file_name', 'url', 'size_bytes', 'sha256'] + ['parts'] * split)
         require(asset['component'] == expected_component and asset['platform'] == 'linux-debian-13' and asset['architecture'] == 'x86_64', 'Unsupported target')
         name = asset['file_name']
         require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', name), 'Invalid filename')
@@ -50,6 +58,18 @@ def validate(data, expected_channel, expected_component="launcher"):
         require(asset['url'] == url, 'Wrong repository, tag or asset URL')
         require(type(asset['size_bytes']) is int and asset['size_bytes'] > 0, 'Invalid asset size')
         require(isinstance(asset['sha256'], str) and re.fullmatch('[0-9a-f]{64}', asset['sha256']), 'Invalid checksum')
+        if split:
+            parts = asset['parts']
+            require(tuple(map(int, release['minimum_updater_version'].split('.'))) >= (2, 2, 0), 'Pieces require updater 2.2')
+            require(isinstance(parts, list) and 2 <= len(parts) <= 99, 'Invalid pieces')
+            for number, part in enumerate(parts, 1):
+                keys(part, ['file_name', 'url', 'size_bytes', 'sha256'])
+                require(part['file_name'] == f'{name}.part{number:02d}' and part['url'] == f'{url}.part{number:02d}', 'Invalid piece name or URL')
+                require(type(part['size_bytes']) is int and 0 < part['size_bytes'] <= FILE_LIMIT, 'Invalid piece size')
+                require(isinstance(part['sha256'], str) and re.fullmatch('[0-9a-f]{64}', part['sha256']), 'Invalid piece checksum')
+            require(sum(part['size_bytes'] for part in parts) == asset['size_bytes'], 'Pieces do not add up')
+        else:
+            require(asset['size_bytes'] <= FILE_LIMIT, 'Too large for one release file')
         target = (asset['component'], asset['platform'], asset['architecture'])
         require(target not in targets and name not in names, 'Duplicate asset target or filename')
         targets.add(target)
@@ -67,6 +87,15 @@ def main():
                     continue
                 validate(json.loads(path.read_text()), channel, component)
                 print(f'{prefix}{channel}: valid')
+                if component == 'system':
+                    newer = args.root / 'channels' / f'{prefix}{channel}-v2.json'
+                    old = json.loads(path.read_text())['release']
+                    require(newer.exists() or old is None, f'{newer.name} is missing')
+                    if newer.exists():
+                        data = json.loads(newer.read_text())
+                        validate(data, channel, component, pieces=True)
+                        require(old is None or data['release'] and numbers(data['release']['version']) >= numbers(old['version']), f'{newer.name} is behind {path.name}')
+                        print(f'{prefix}{channel}-v2: valid')
     except (ValueError, OSError, TypeError) as error:
         parser.exit(1, f'Invalid channel metadata: {error}\n')
 
