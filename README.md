@@ -20,7 +20,7 @@ Beta now points to signed [0.4.8-beta.25](https://github.com/t4kas/GaiaOS-Releas
 Older-updater installation, public downloads and signatures verified; see
 [publication details](docs/RELEASE-0.4.8-beta.25.md). Device acceptance pending Chris.
 
-System Beta now points to signed [0.4.8-beta.34](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.34). See [verification and compatibility](docs/RELEASE-0.4.8-beta.34.md). VM/device acceptance remains pending Chris; Stable is unchanged.
+System Beta now points to signed [0.4.8-beta.35](https://github.com/t4kas/GaiaOS-Releases/releases/tag/v0.4.8-beta.35). See [verification and compatibility](docs/RELEASE-0.4.8-beta.35.md). VM/device acceptance remains pending Chris; Stable is unchanged.
 
 GitHub Releases is the distribution host for all update artifacts. Bounded, optional source-repository
 Actions jobs may build/test unsigned artifacts. Maintainers sign/publish locally,
