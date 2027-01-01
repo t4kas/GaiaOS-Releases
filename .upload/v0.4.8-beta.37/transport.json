@@ -1,0 +1,66 @@
+{
+ "version": "0.4.8-beta.37",
+ "base": {
+  "urls": [
+   "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.36/gaia-system-0.4.8-beta.36-x86_64.raucb.part01",
+   "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.36/gaia-system-0.4.8-beta.36-x86_64.raucb.part02",
+   "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.36/gaia-system-0.4.8-beta.36-x86_64.raucb.part03"
+  ],
+  "sha256": "9c5fd3d7f9a9bae6c8e279ce5d248a5e9f1474f1ef99a82761bf6107a81ea1bf"
+ },
+ "size": 8589934592,
+ "rootfs_sha256": "5748cc370266bfe8faf481006c2e243134f66f4075beb2dd5bae287aff7af9eb",
+ "manifest": "[update]\ncompatible=gaia-debian13-amd64-ab-v1\nversion=0.4.8-beta.37\nbuild=3f750593443bf8b492660934df1aa26cbb0d0318\n\n[bundle]\nformat=verity\n\n[image.rootfs]\nsha256=5748cc370266bfe8faf481006c2e243134f66f4075beb2dd5bae287aff7af9eb\nsize=8589934592\nfilename=rootfs.ext4\n",
+ "times": {
+  ".": 1798834390,
+  "manifest.raucm": 1798834390,
+  "rootfs.ext4": 1798834355
+ },
+ "mkfs_time": 1798834515,
+ "squashfs_bytes": 2191306825,
+ "source": "3f750593443bf8b492660934df1aa26cbb0d0318",
+ "bundle": {
+  "name": "gaia-system-0.4.8-beta.37-x86_64.raucb",
+  "size": 2208572655,
+  "sha256": "412979d22d628e3ab9b69540984b2c5711128c62417e3049ead74fb4445cf8bc"
+ },
+ "blocks.xz": {
+  "sha256": "5a049a458be52d3a1de206b84cd0c8f9c2021563eb854535e8c8b087c49abc10",
+  "parts": [
+   "blocks.xz.00"
+  ]
+ },
+ "map.zst": {
+  "sha256": "d5530e94e7a85dbef3670d66762a20b89a91aae1fe8cc8fe252c611754c88c81",
+  "parts": [
+   "map.zst.00"
+  ]
+ },
+ "tail": {
+  "sha256": "aa2421b6bf1b498270eb72a16348a81c6487a1f407eaf1a1b16d1aed93316da1",
+  "parts": [
+   "tail.00"
+  ]
+ },
+ "parts": [
+  {
+   "name": "gaia-system-0.4.8-beta.37-x86_64.raucb.part01",
+   "size": 1073741824
+  },
+  {
+   "name": "gaia-system-0.4.8-beta.37-x86_64.raucb.part02",
+   "size": 1073741824
+  },
+  {
+   "name": "gaia-system-0.4.8-beta.37-x86_64.raucb.part03",
+   "size": 61089007
+  }
+ ],
+ "expected": {
+  "gaia-system-0.4.8-beta.37-x86_64.raucb.part01": "be1f680b0899a8050f2fdf5a20b050e01139394a779d70380befc22df70c43e5",
+  "gaia-system-0.4.8-beta.37-x86_64.raucb.part02": "4ddc164ce64d6b0b8347894c53e299b1e0d9fc35f11c75a6f5963d2f8c96eec5",
+  "gaia-system-0.4.8-beta.37-x86_64.raucb.part03": "802f3b9e43de217c02c922bedea3a081867cdf70445472173b8200c3229063e1",
+  "SHA256SUMS": "7ed76db90bb90cfbe3703e7532f7a93dc8d2d03c249c93089d0e87d083540878",
+  "SHA256SUMS.sig": "8c50f896464420fd1ea4723ca07b4964401aca3616d70aa4055c7b06e2b3be13"
+ }
+}
