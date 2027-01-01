@@ -2,40 +2,40 @@
   "schema_version": 1,
   "channel": "beta",
   "release": {
-    "version": "0.4.8-beta.36",
-    "tag": "v0.4.8-beta.36",
-    "published_at": "2026-12-31T20:57:56Z",
-    "source_commit": "0b08404976753ff17a2f1c707fd55f197dc84c77",
+    "version": "0.4.8-beta.37",
+    "tag": "v0.4.8-beta.37",
+    "published_at": "2027-01-01T20:25:30Z",
+    "source_commit": "3f750593443bf8b492660934df1aa26cbb0d0318",
     "minimum_updater_version": "2.2.0",
     "minimum_base_version": "0.4.0",
-    "release_notes": "GaiaOS 0.4.8-beta.36 \u2014 Screenshots, video capture and the Gallery\n\n- Capture menu: press the controller's Share or Capture button (Print on a keyboard) to take a screenshot or record a video. On PlayStation controllers, tap Create / Share in Gaia and hold it briefly in games. The screen steps back and pauses while the menu is open, with a moving light in the screen's own colors.\n- The last minute of play can be saved too, once you turn it on in Capture settings (off by default). The settings also hold picture quality, resolution and frame rate.\n- New sounds for opening the menu, taking a screenshot and starting and stopping a recording.\n- Gallery on Home: your screenshots and videos, newest first, with a full-screen viewer, video playback, information and delete.\n- Fixed: the PS2 Browser now shows the saves your games made.\n- ScreenScraper asks only for your username and password. It shows \"Not available yet\" until GaiaOS has its own ScreenScraper app key.\n\nNothing is captured in YouTube or Netflix.\n\nContains the matching launcher. For installs that already use A/B system updates. A console older than Beta 33 installs Beta 33 first. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nTested in software and a virtual machine only. The capture button on each controller, recording with the graphics chip (smoothness and sound), the PS2 saves, and update and rollback on a real console are pending Chris.\n",
+    "release_notes": "GaiaOS 0.4.8-beta.37 \u2014 PlayStation 2 saves and memory cards\n\n- Fixed again: the PS2 Browser now shows the saves your games made, also with your console's own BIOS. The fix in Beta 36 was not enough.\n- Memory Cards in the quick menu, while a PlayStation 2 game or the PS2 Browser is on screen: both cards side by side, with copy and delete. A deleted or replaced save goes to Trash. The PS2's moving 3D save icons are not drawn.\n- The PS2 Browser shows as many saves as fit on one 8 MB card. Games still keep all of their saves.\n\nContains the matching launcher. For installs that already use A/B system updates. A console older than Beta 33 installs Beta 33 first. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nTested in software and a virtual machine only, without a real PS2 BIOS. The saves in the PS2 Browser, the memory card manager, and update and rollback on a real console are pending Chris.\n",
     "assets": [
       {
         "component": "system",
         "platform": "linux-debian-13",
         "architecture": "x86_64",
-        "file_name": "gaia-system-0.4.8-beta.36-x86_64.raucb",
-        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.36/gaia-system-0.4.8-beta.36-x86_64.raucb",
-        "size_bytes": 2203411694,
-        "sha256": "9c5fd3d7f9a9bae6c8e279ce5d248a5e9f1474f1ef99a82761bf6107a81ea1bf",
+        "file_name": "gaia-system-0.4.8-beta.37-x86_64.raucb",
+        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.37/gaia-system-0.4.8-beta.37-x86_64.raucb",
+        "size_bytes": 2208572655,
+        "sha256": "412979d22d628e3ab9b69540984b2c5711128c62417e3049ead74fb4445cf8bc",
         "parts": [
           {
-            "file_name": "gaia-system-0.4.8-beta.36-x86_64.raucb.part01",
-            "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.36/gaia-system-0.4.8-beta.36-x86_64.raucb.part01",
+            "file_name": "gaia-system-0.4.8-beta.37-x86_64.raucb.part01",
+            "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.37/gaia-system-0.4.8-beta.37-x86_64.raucb.part01",
             "size_bytes": 1073741824,
-            "sha256": "29bb46a50b2aafaf88a73dc2cf437e68ed70e72e3c7e55a7a5441091cdc912d2"
+            "sha256": "be1f680b0899a8050f2fdf5a20b050e01139394a779d70380befc22df70c43e5"
           },
           {
-            "file_name": "gaia-system-0.4.8-beta.36-x86_64.raucb.part02",
-            "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.36/gaia-system-0.4.8-beta.36-x86_64.raucb.part02",
+            "file_name": "gaia-system-0.4.8-beta.37-x86_64.raucb.part02",
+            "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.37/gaia-system-0.4.8-beta.37-x86_64.raucb.part02",
             "size_bytes": 1073741824,
-            "sha256": "2498d67da347a4112e8f485963d5ba086bdd53cce1855d88277f06b21bff2c42"
+            "sha256": "4ddc164ce64d6b0b8347894c53e299b1e0d9fc35f11c75a6f5963d2f8c96eec5"
           },
           {
-            "file_name": "gaia-system-0.4.8-beta.36-x86_64.raucb.part03",
-            "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.36/gaia-system-0.4.8-beta.36-x86_64.raucb.part03",
-            "size_bytes": 55928046,
-            "sha256": "b0fa5bca941d6022bd962c2fc5ed7cdfa6c86ff0c6d0a2ee8bd772ab9aaf7258"
+            "file_name": "gaia-system-0.4.8-beta.37-x86_64.raucb.part03",
+            "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.37/gaia-system-0.4.8-beta.37-x86_64.raucb.part03",
+            "size_bytes": 61089007,
+            "sha256": "802f3b9e43de217c02c922bedea3a081867cdf70445472173b8200c3229063e1"
           }
         ]
       }
