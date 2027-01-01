@@ -48,7 +48,8 @@ def validate(data, expected_channel, expected_component="launcher", pieces=False
     targets, names = set(), set()
     for asset in release['assets']:
         split = pieces and isinstance(asset, dict) and 'parts' in asset
-        keys(asset, ['component', 'platform', 'architecture', 'file_name', 'url', 'size_bytes', 'sha256'] + ['parts'] * split)
+        mapped = pieces and isinstance(asset, dict) and 'map' in asset
+        keys(asset, ['component', 'platform', 'architecture', 'file_name', 'url', 'size_bytes', 'sha256'] + ['parts'] * split + ['map'] * mapped)
         require(asset['component'] == expected_component and asset['platform'] == 'linux-debian-13' and asset['architecture'] == 'x86_64', 'Unsupported target')
         name = asset['file_name']
         require(isinstance(name, str) and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', name), 'Invalid filename')
@@ -58,6 +59,11 @@ def validate(data, expected_channel, expected_component="launcher", pieces=False
         require(asset['url'] == url, 'Wrong repository, tag or asset URL')
         require(type(asset['size_bytes']) is int and asset['size_bytes'] > 0, 'Invalid asset size')
         require(isinstance(asset['sha256'], str) and re.fullmatch('[0-9a-f]{64}', asset['sha256']), 'Invalid checksum')
+        if mapped:
+            # Updaters from 2.3 fetch only what changed with it; older ones ignore it.
+            keys(asset['map'], ['url', 'sha256'])
+            require(asset['map']['url'] == url + '.map', 'Wrong map URL')
+            require(isinstance(asset['map']['sha256'], str) and re.fullmatch('[0-9a-f]{64}', asset['map']['sha256']), 'Invalid map checksum')
         if split:
             parts = asset['parts']
             require(tuple(map(int, release['minimum_updater_version'].split('.'))) >= (2, 2, 0), 'Pieces require updater 2.2')

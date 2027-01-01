@@ -29,6 +29,9 @@ an ordered list of `{file_name, url, size_bytes, sha256}` named `<bundle>.part01
 The asset then describes the joined bundle, whose URL is not a file, and
 `minimum_updater_version` is at least 2.2.0. The signed `SHA256SUMS` lists the bundle and its pieces.
 
+It may also add `map` (`url`, `sha256`): a signed description of the bundle with which updater 2.3 and later fetch only
+the blocks a console does not have. Older updaters ignore it. The plain system feed never has one.
+
 `channels/system-<channel>.json` is for older updaters: single files only. When a release has
 pieces it stays at the last single-file release, the step that older consoles need first.
 It must never be ahead of the v2 feed; `tools/validate_channels.py` checks this.

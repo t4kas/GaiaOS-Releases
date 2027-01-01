@@ -66,6 +66,17 @@ class ChannelTests(unittest.TestCase):
             invalid=copy.deepcopy(data);invalid['release']['assets'][0]['file_name']='launcher.tar.zst'
             with self.assertRaises(ValueError):validator.validate(invalid,channel,'system')
 
+    def test_map_for_small_updates_only_in_the_v2_feed(self):
+        def mapped():
+            data=fixture();data['release'].update(minimum_updater_version='2.0.0');asset=data['release']['assets'][0]
+            name=asset['file_name']='gaia.raucb';asset['url']=asset['url'].rsplit('/',1)[0]+'/'+name
+            asset.update(component='system',map=dict(url=asset['url']+'.map',sha256='c'*64));return data,asset
+        data,_=mapped();validator.validate(data,'beta','system',pieces=True)
+        with self.assertRaises(ValueError):validator.validate(data,'beta','system')
+        for change in (dict(url='https://example.com/x'),dict(sha256='x'),dict(extra=1)):
+            data,asset=mapped();asset['map'].update(change)
+            with self.subTest(change),self.assertRaises(ValueError):validator.validate(data,'beta','system',pieces=True)
+
     def test_pieces_only_in_the_v2_feed_and_never_behind_the_old_one(self):
         def pieces():
             data=fixture();data['release']['minimum_updater_version']='2.2.0'
