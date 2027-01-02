@@ -2,25 +2,25 @@
   "schema_version": 1,
   "channel": "beta",
   "release": {
-    "version": "0.4.8-beta.38",
-    "tag": "v0.4.8-beta.38",
-    "published_at": "2027-01-01T23:05:05Z",
-    "source_commit": "1be53882698cee02dd44574fbd526e9e9b7d8853",
+    "version": "0.4.8-beta.39",
+    "tag": "v0.4.8-beta.39",
+    "published_at": "2027-01-02T18:28:53Z",
+    "source_commit": "9eb5e87de29411cbcec8305d78f267789948fa4b",
     "minimum_updater_version": "2.0.0",
     "minimum_base_version": "0.4.0",
-    "release_notes": "GaiaOS 0.4.8-beta.38 \u2014 smaller updates\n\n- This Beta is about 1.6 GB instead of 2.2 GB. Extra font styles, drivers for server hardware, manuals and package lists are no longer included.\n- From this Beta on, the console can download only the parts of an update that changed, often less than 100 MB. This Beta itself is still a full download. If a small update cannot be used, the console downloads the full file by itself.\n\nContains the matching launcher. For installs that already use A/B system updates. The console restarts to finish. Old Beta 4 installs still need reinstalling from corrected media.\n\nTested in software and a virtual machine only. Update, small update and rollback on a real console are pending Chris.\n",
+    "release_notes": "GaiaOS 0.4.8-beta.39 \u2014 game pages, copy and paste, controller wake\n\n- Game pages: press Y on a game on Home for About, Artwork, Manage and Save Data. Artwork lets you choose a game's cover, also square covers from SteamGridDB with your own free key. WebP pictures from a file now open.\n- Copy, cut and paste across Gaia, web pages and emulators. The keyboard has a new Options key (Start) with the clipboard; RT/R2 is still Done.\n- Settings \u2192 Internet has a speed test.\n- The quick menu's Sleep, Restart and Shut down now slide out underneath it, with their own sounds.\n- A paired controller's PS or Home button should wake the console from Sleep, and controllers should reconnect faster.\n- Animated download icon in the quick menu and Notification Center, and the arrow under an open list there is no longer hidden.\n\nContains the matching launcher. For installs that already use A/B system updates. Coming from Beta 38, the console downloads only the parts that changed; older versions download the full file. The console restarts to finish.\n\nTested in software and a virtual machine only. Controller wake and reconnect, sounds, copy and paste, game pages and update rollback on a real console are pending Chris.\n",
     "assets": [
       {
         "component": "system",
         "platform": "linux-debian-13",
         "architecture": "x86_64",
-        "file_name": "gaia-system-0.4.8-beta.38-x86_64.raucb",
-        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.38/gaia-system-0.4.8-beta.38-x86_64.raucb",
-        "size_bytes": 1623098634,
-        "sha256": "3429d062136f2e4bf591580dca75fda565c8411f82ebc07c04de8396b4559043",
+        "file_name": "gaia-system-0.4.8-beta.39-x86_64.raucb",
+        "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.39/gaia-system-0.4.8-beta.39-x86_64.raucb",
+        "size_bytes": 1622217992,
+        "sha256": "ec83744c9407949b2a8145c45b5a71a13d50237c0e0274373459e9954b128f83",
         "map": {
-          "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.38/gaia-system-0.4.8-beta.38-x86_64.raucb.map",
-          "sha256": "103bfc01a7bad8070c82bbf419cf9fe3223a448a3b587430a825e83eca2f616f"
+          "url": "https://github.com/t4kas/GaiaOS-Releases/releases/download/v0.4.8-beta.39/gaia-system-0.4.8-beta.39-x86_64.raucb.map",
+          "sha256": "792e485eee824334120c889a42678ad117d4f1a48f49b6de86bc44a0dda851ac"
         }
       }
     ]
